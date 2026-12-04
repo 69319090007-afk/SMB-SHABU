@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <title>SMB SHABU | จองโต๊ะออนไลน์</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" data-page="booking"><span class="brand-mark">S</span><span>SMB <b>SHABU</b><small>TABLE RESERVATION</small></span></a>
+    <nav>
+      <button class="nav-btn active" data-page="booking">จองโต๊ะ</button>
+      <button class="nav-btn" data-page="status">ตรวจสอบการจอง</button>
+      <button class="nav-btn" data-page="staff">ระบบพนักงาน</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">YOUR TABLE, YOUR TIME</p>
+        <h1>มื้ออร่อย<br><span>เริ่มต้นที่ SMB</span></h1>
+        <p>จองโต๊ะล่วงหน้า เลือกแพ็กเกจ เลือกเวลา และเลือกโต๊ะที่คุณต้องการได้ง่าย ๆ</p>
+        <div class="hero-pills"><span>10 โต๊ะ</span><span>สูงสุด 6 คน/โต๊ะ</span><span>ใช้บริการ 2 ชั่วโมง</span></div>
+      </div>
+      <div class="hero-art"><div class="steam">〰</div><div class="hotpot">♨</div><div class="hero-label">SMB<br><b>SHABU</b></div></div>
+    </section>
+
+    <section id="bookingPage" class="page active">
+      <div class="section-heading"><div><p class="eyebrow">BOOK YOUR TABLE</p><h2>จองโต๊ะออนไลน์</h2></div><span class="step-note">ขั้นตอน 01 — 04</span></div>
+      <div class="booking-layout">
+        <div class="booking-main">
+          <div class="panel">
+            <div class="panel-title"><span class="number">01</span><div><h3>เลือกแพ็กเกจและจำนวนลูกค้า</h3><p>เลือกแพ็กเกจที่ต้องการและระบุจำนวนผู้ใช้บริการ</p></div></div>
+            <div class="packages" id="packages">
+              <button class="package selected" data-price="299"><span class="package-name">SMB CLASSIC</span><strong>299 <small>บาท/คน</small></strong><span>อิ่มอร่อยสไตล์คลาสสิก</span></button>
+              <button class="package" data-price="599"><span class="package-name">SMB PREMIUM</span><strong>599 <small>บาท/คน</small></strong><span>พรีเมียมขึ้นอีกระดับ</span></button>
+              <button class="package" data-price="999"><span class="package-name">SMB LUXURY</span><strong>999 <small>บาท/คน</small></strong><span>ประสบการณ์มื้อพิเศษ</span></button>
+            </div>
+            <div class="form-row">
+              <label>จำนวนลูกค้า <span>สูงสุด 6 คนต่อโต๊ะ</span><input id="guestCount" type="number" min="1" max="6" value="2"></label>
+              <label>วันที่ต้องการจอง<input id="bookingDate" type="date"></label>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-title"><span class="number">02</span><div><h3>เลือกรอบเวลา</h3><p>รอบจองห่างกันทุก 30 นาที และใช้โต๊ะได้ 2 ชั่วโมง</p></div></div>
+            <div class="slot-grid" id="timeSlots"></div>
+            <p class="hint">ตัวอย่างเวลาเปิดร้านตั้งต้น 11:00–22:00 น. ผู้ดูแลสามารถแก้ไขเวลาได้ในหน้าระบบพนักงาน</p>
+          </div>
+
+          <div class="panel">
+            <div class="panel-title"><span class="number">03</span><div><h3>เลือกโต๊ะ</h3><p>เลือกโต๊ะว่างจากผังร้านสำหรับรอบเวลาที่เลือก</p></div></div>
+            <div class="legend"><span><i class="dot free"></i> ว่าง</span><span><i class="dot chosen"></i> โต๊ะที่เลือก</span><span><i class="dot busy"></i> ไม่ว่าง</span><span><i class="dot disabled"></i> ปิดใช้งาน</span></div>
+            <div class="floor-wrap"><div class="floor-screen">KITCHEN / COUNTER</div><div id="tableGrid" class="table-grid"></div><div class="floor-foot">SMB SHABU • DINING AREA</div></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-title"><span class="number">04</span><div><h3>ข้อมูลผู้จอง</h3><p>กรอกข้อมูลสำหรับยืนยันการจอง</p></div></div>
+            <div class="form-row">
+              <label>ชื่อผู้จอง<input id="customerName" type="text" placeholder="ชื่อ-นามสกุล"></label>
+              <label>เบอร์โทรศัพท์<input id="customerPhone" type="tel" maxlength="10" placeholder="08XXXXXXXX"></label>
+            </div>
+            <div class="summary-box" id="bookingSummary"></div>
+            <label class="agree"><input id="agreeTerms" type="checkbox"><span>ข้าพเจ้าอ่านและยอมรับเงื่อนไขการจอง การมัดจำ 50% และเงื่อนไขไม่คืนเงินมัดจำแล้ว</span></label>
+            <button class="primary-btn full" id="continuePayment">ดำเนินการชำระมัดจำ <span>→</span></button>
+          </div>
+        </div>
+
+        <aside class="booking-aside">
+          <div class="aside-card">
+            <p class="eyebrow">BOOKING SUMMARY</p><h3>สรุปการจอง</h3>
+            <div class="summary-line"><span>แพ็กเกจ</span><b id="sumPackage">SMB CLASSIC</b></div>
+            <div class="summary-line"><span>จำนวนลูกค้า</span><b id="sumGuests">2 คน</b></div>
+            <div class="summary-line"><span>ราคาเต็ม</span><b id="sumTotal">598 บาท</b></div>
+            <div class="deposit"><span>มัดจำ 50%</span><strong id="sumDeposit">299 บาท</strong></div>
+            <p class="aside-small">ยอดคงเหลือชำระที่ร้านเมื่อเข้าใช้บริการ</p>
+          </div>
+          <div class="policy-card"><h4>เงื่อนไขการจอง</h4><ul><li>จำกัดเวลาใช้โต๊ะ 2 ชั่วโมง</li><li>กรุณามาถึงตามเวลาที่จอง</li><li>มาสายเกิน 30 นาที ระบบยกเลิกสิทธิ์การจอง</li><li>มัดจำไม่สามารถขอคืนได้ตามเงื่อนไขที่แจ้งก่อนชำระ</li></ul></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="statusPage" class="page">
+      <div class="section-heading"><div><p class="eyebrow">MY RESERVATION</p><h2>ตรวจสอบการจอง</h2><p class="muted">กรอกหมายเลขการจองหรือเบอร์โทรศัพท์</p></div></div>
+      <div class="panel narrow"><label>หมายเลขการจอง / เบอร์โทรศัพท์<input id="lookupInput" placeholder="เช่น SMB-00001 หรือ 08XXXXXXXX"></label><button class="primary-btn full" id="lookupBtn">ค้นหาการจอง</button><div id="lookupResult"></div></div>
+    </section>
+
+    <section id="staffPage" class="page">
+      <div class="section-heading"><div><p class="eyebrow">STAFF CONTROL CENTER</p><h2>ระบบจัดการร้าน</h2><p class="muted">หน้าจอสำหรับพนักงานและผู้ดูแลร้าน</p></div><span class="demo-tag">DEMO MODE</span></div>
+      <div class="staff-login panel" id="staffLogin"><h3>เข้าสู่ระบบพนักงาน</h3><p class="muted">ต้นแบบนี้ใช้รหัสทดลองเพื่อแสดงหน้าจอหลังบ้าน</p><label>รหัสผ่าน<input id="staffPassword" type="password" placeholder="กรอกรหัสผ่าน"></label><button class="primary-btn" id="staffLoginBtn">เข้าสู่ระบบ</button><p class="hint">รหัสทดลอง: 1234</p></div>
+      <div id="staffDashboard" class="hidden">
+        <div class="stats-grid" id="statsGrid"></div>
+        <div class="staff-toolbar"><div><h3>รายการจองวันนี้</h3><p class="muted">จัดการคิวและสถานะโต๊ะ</p></div><button class="outline-btn" id="exportCsv">ดาวน์โหลดรายงาน CSV</button></div>
+        <div class="table-scroll"><table><thead><tr><th>คิว</th><th>ลูกค้า</th><th>แพ็กเกจ</th><th>จำนวน</th><th>เวลา</th><th>โต๊ะ</th><th>มัดจำ</th><th>สถานะ</th><th>จัดการ</th></tr></thead><tbody id="reservationRows"></tbody></table></div>
+        <div class="panel admin-settings"><h3>ตั้งค่าร้าน</h3><div class="form-row"><label>เวลาเปิดร้าน<input id="openTime" type="time" value="11:00"></label><label>เวลาปิดรับรอบเริ่มต้น<input id="closeTime" type="time" value="20:00"></label></div><button class="outline-btn" id="saveHours">บันทึกเวลาเปิด-ปิด</button><p class="hint">ค่าเริ่มต้น 11:00–22:00 น. ปรับได้ตามเวลาทำการจริงของร้าน</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="brand"><span class="brand-mark">S</span><span>SMB <b>SHABU</b><small>TABLE RESERVATION</small></span></div><p>© 2026 SMB SHABU • Online Reservation Prototype</p></footer>
+
+  <div class="modal-backdrop hidden" id="paymentModal">
+    <div class="modal">
+      <button class="close-modal" id="closeModal">×</button>
+      <p class="eyebrow">PAYMENT</p><h2>ชำระเงินมัดจำ</h2>
+      <p class="muted">สแกน QR พร้อมเพย์ของร้านเพื่อชำระเงินมัดจำ 50%</p>
+      <div class="qr-placeholder"><div class="qr-pattern">SMB<br>QR</div><b>QR พร้อมเพย์ของร้าน</b><small>พื้นที่สำหรับ QR จริงจากบัญชีร้าน</small></div>
+      <div class="deposit big"><span>ยอดมัดจำที่ต้องชำระ</span><strong id="modalDeposit">299 บาท</strong></div>
+      <label>เลขอ้างอิงการชำระเงิน / หมายเหตุ (ถ้ามี)<input id="paymentRef" placeholder="ระบุเลขอ้างอิง (ไม่บังคับ)"></label>
+      <div class="warning">ต้นแบบนี้ยังไม่เชื่อมต่อธนาคาร การกดปุ่มด้านล่างจะบันทึกเป็น “รอตรวจสอบการชำระเงิน” เท่านั้น ไม่ใช่การยืนยันว่าเงินเข้าบัญชีแล้ว</div>
+      <button class="primary-btn full" id="submitBooking">ส่งข้อมูลการจอง</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
