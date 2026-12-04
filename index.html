@@ -88,12 +88,12 @@
 
     <section id="statusPage" class="page">
       <div class="section-heading"><div><p class="eyebrow">MY RESERVATION</p><h2>ตรวจสอบการจอง</h2><p class="muted">กรอกหมายเลขการจองหรือเบอร์โทรศัพท์</p></div></div>
-      <div class="panel narrow"><label>หมายเลขการจอง / เบอร์โทรศัพท์<input id="lookupInput" placeholder="เช่น SMB-00001 หรือ 08XXXXXXXX"></label><button class="primary-btn full" id="lookupBtn">ค้นหาการจอง</button><div id="lookupResult"></div></div>
+      <div class="panel narrow"><label>หมายเลขการจอง<input id="lookupInput" placeholder="เช่น SMB-XXXXXXXX"></label><label>เบอร์โทรศัพท์ที่ใช้จอง<input id="lookupPhone" type="tel" maxlength="10" placeholder="08XXXXXXXX"></label><button class="primary-btn full" id="lookupBtn">ค้นหาการจอง</button><div id="lookupResult"></div></div>
     </section>
 
     <section id="staffPage" class="page">
-      <div class="section-heading"><div><p class="eyebrow">STAFF CONTROL CENTER</p><h2>ระบบจัดการร้าน</h2><p class="muted">หน้าจอสำหรับพนักงานและผู้ดูแลร้าน</p></div><span class="demo-tag">DEMO MODE</span></div>
-      <div class="staff-login panel" id="staffLogin"><h3>เข้าสู่ระบบพนักงาน</h3><p class="muted">ต้นแบบนี้ใช้รหัสทดลองเพื่อแสดงหน้าจอหลังบ้าน</p><label>รหัสผ่าน<input id="staffPassword" type="password" placeholder="กรอกรหัสผ่าน"></label><button class="primary-btn" id="staffLoginBtn">เข้าสู่ระบบ</button><p class="hint">รหัสทดลอง: 1234</p></div>
+      <div class="section-heading"><div><p class="eyebrow">STAFF CONTROL CENTER</p><h2>ระบบจัดการร้าน</h2><p class="muted">หน้าจอสำหรับพนักงานและผู้ดูแลร้าน</p></div><span class="demo-tag">STAFF ONLY</span></div>
+      <div class="staff-login panel" id="staffLogin"><h3>เข้าสู่ระบบพนักงาน</h3><p class="muted">เข้าสู่ระบบด้วยบัญชีพนักงานที่สร้างไว้ใน Supabase Authentication</p><label>อีเมล<input id="staffEmail" type="email" placeholder="staff@example.com"></label><label>รหัสผ่าน<input id="staffPassword" type="password" placeholder="รหัสผ่าน"></label><button class="primary-btn" id="staffLoginBtn">เข้าสู่ระบบ</button><p class="hint">ต้องเพิ่มบัญชีพนักงานใน Supabase และกำหนดสิทธิ์ใน staff_profiles ก่อนใช้งาน</p></div>
       <div id="staffDashboard" class="hidden">
         <div class="stats-grid" id="statsGrid"></div>
         <div class="staff-toolbar"><div><h3>รายการจองวันนี้</h3><p class="muted">จัดการคิวและสถานะโต๊ะ</p></div><button class="outline-btn" id="exportCsv">ดาวน์โหลดรายงาน CSV</button></div>
@@ -113,12 +113,14 @@
       <div class="qr-placeholder"><div class="qr-pattern">SMB<br>QR</div><b>QR พร้อมเพย์ของร้าน</b><small>พื้นที่สำหรับ QR จริงจากบัญชีร้าน</small></div>
       <div class="deposit big"><span>ยอดมัดจำที่ต้องชำระ</span><strong id="modalDeposit">299 บาท</strong></div>
       <label>เลขอ้างอิงการชำระเงิน / หมายเหตุ (ถ้ามี)<input id="paymentRef" placeholder="ระบุเลขอ้างอิง (ไม่บังคับ)"></label>
-      <div class="warning">ต้นแบบนี้ยังไม่เชื่อมต่อธนาคาร การกดปุ่มด้านล่างจะบันทึกเป็น “รอตรวจสอบการชำระเงิน” เท่านั้น ไม่ใช่การยืนยันว่าเงินเข้าบัญชีแล้ว</div>
+      <div class="warning">หลังส่งข้อมูล ระบบจะบันทึกการจองและแจ้งพนักงานตรวจสอบยอดโอน การส่งข้อมูลนี้ยังไม่ใช่การยืนยันว่าเงินเข้าบัญชีแล้ว</div>
       <button class="primary-btn full" id="submitBooking">ส่งข้อมูลการจอง</button>
     </div>
   </div>
 
   <div class="toast" id="toast"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
