@@ -4,7 +4,7 @@ const sb = window.supabase.createClient(window.SMB_SUPABASE_URL, window.SMB_SUPA
 const today = new Date(); today.setMinutes(today.getMinutes()-today.getTimezoneOffset());
 $("bookingDate").min = today.toISOString().slice(0,10);
 $("bookingDate").value = today.toISOString().slice(0,10);
-let price=299, guests=2, selectedTime="", selectedTable="", opening="11:00", closing="20:00", currentBooking=null, staffUser=null;
+let price=299, guests=2, selectedTime="", selectedTable="", opening="09:00", closing="20:00", currentBooking=null, staffUser=null;
 const packageIds = {299:null,599:null,999:null};
 const statusNames={pending:"รอตรวจสอบมัดจำ",confirmed:"ยืนยันแล้ว",checked_in:"เช็กอินแล้ว",cancelled:"ยกเลิก",no_show:"ไม่มาตามนัด",completed:"เสร็จสิ้น"};
 // Customer queue notifications. Keep this page open and allow browser notifications.
